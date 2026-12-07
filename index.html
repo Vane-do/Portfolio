@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vanessa Armenta-Victoriano</title>
+<meta name="description" content="Finance Specialist at ABB in Fort Smith, Arkansas. Power BI, Python and Streamlit in Snowflake.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* Layout: a walking trail. A sticky "podcast player" bar sits on top; the career is a winding path with one episode per stop.
+   Single visual world: plaster cream, wine, a little marigold and teal. */
+:root{
+  --plaster:#EFE5D0; --card:#FAF4E6; --wine:#3B1114; --chile:#8D3436; --red:#B73A42; --gold:#C9962B; --teal:#2F6F73; --line:#CDBF9F;
+  --serif:"Lora",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plaster);color:var(--wine);font-family:var(--sans);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .09 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--plaster);z-index:60}
+.wrap{max-width:1160px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;line-height:1.08}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--chile)}
+/* top nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 16px;border-bottom:1px solid var(--wine)}
+.nav .name{font-family:var(--serif);font-style:italic;font-size:22px;text-decoration:none}
+.nav nav{display:flex;gap:26px;font-size:15px}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--red)}
+/* player bar */
+.player{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;margin-top:16px;background:var(--wine);color:var(--plaster);border-radius:40px;
+  display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px;box-shadow:0 8px 24px rgba(59,17,20,.25)}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:var(--plaster);cursor:pointer;display:grid;place-items:center}
+.play:hover{background:#cc4a52}
+.play svg{width:18px;height:18px;fill:currentColor}
+.now{min-width:0;flex:1}
+.now small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:600}
+.now b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{flex:0 1 300px;height:6px;border-radius:3px;background:#6c3a3d;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.pbtn{flex:none;border:1px solid #8c5a5c;background:transparent;color:var(--plaster);border-radius:20px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer}
+.pbtn:hover{background:#4d1d21}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:48px 0 72px;position:relative}
+.hero figure{margin:0;position:relative}
+.hero img{display:block;width:100%;aspect-ratio:4/4.6;max-height:520px;max-width:400px;margin:0 auto;object-fit:cover;object-position:50% 18%;border-radius:12px}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:14px 0 22px}
+.hero h1 em{color:var(--red);font-style:italic}
+.hero p{max-width:34em;margin:0 0 28px;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:30px;border:2px solid var(--wine);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer;background:transparent;color:var(--wine);font-family:var(--sans)}
+.btn.solid{background:var(--wine);color:var(--plaster)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--plaster)}
+.tiles{display:flex;gap:4px;margin-top:34px}
+.tiles span{width:26px;height:26px;border:1px solid var(--chile);display:grid;place-items:center}
+.tiles span::after{content:"";width:12px;height:12px;background:var(--chile);transform:rotate(45deg) scale(.8)}
+.note{position:absolute;width:150px;padding:14px 14px 18px;background:#F2D27A;color:var(--wine);font:italic 500 16px/1.25 var(--serif);box-shadow:0 6px 14px rgba(59,17,20,.25);cursor:grab;touch-action:none;user-select:none;z-index:5}
+.note:active{cursor:grabbing}
+.note.n1{left:-24px;bottom:56px;transform:rotate(-5deg)}
+.note.n2{right:-20px;top:36px;transform:rotate(4deg);background:#E8A9A5}
+/* trail */
+.trail-head{padding:20px 0 36px}
+.trail-head h2{font-size:clamp(36px,5vw,56px)}
+.trail-head p{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--chile);margin:10px 0 0}
+.trail{position:relative;padding-bottom:40px}
+.trail svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail .base{fill:none;stroke:var(--line);stroke-width:4;stroke-dasharray:3 11;stroke-linecap:round}
+.trail .done{fill:none;stroke:var(--chile);stroke-width:5;stroke-linecap:round}
+.walker{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:4;pointer-events:none;transition:none}
+.stop{display:grid;grid-template-columns:1fr 120px 1fr;margin-bottom:84px;position:relative;z-index:2}
+.stop:last-child{margin-bottom:0}
+.stop .card{grid-column:1;background:var(--card);border:2px solid var(--wine);border-radius:18px;padding:24px 26px;scroll-margin-top:110px}
+.stop.r .card{grid-column:3}
+.pin{grid-column:2;grid-row:1;justify-self:center;align-self:start;margin-top:22px;width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--plaster);
+  display:grid;place-items:center;font:600 17px var(--sans);border:4px solid var(--plaster);box-shadow:0 0 0 2px var(--red);z-index:3}
+.stop.l .pin{transform:translateX(26px)}.stop.r .pin{transform:translateX(-26px)}
+.stop.next .pin{background:var(--gold);box-shadow:0 0 0 2px var(--gold);color:var(--wine)}
+.card .ep{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--chile);text-transform:uppercase}
+.card h3{font-size:30px;margin:6px 0 4px}
+.card .meta{font-size:14px;color:var(--chile);margin:0 0 12px}
+.card .q{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--red);margin:0 0 16px}
+.card .story{margin:0 0 16px;max-width:36em}
+.card .story[hidden]{display:none}
+.ep-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--wine);background:transparent;color:var(--wine);border-radius:22px;padding:7px 16px;font:600 14px var(--sans);cursor:pointer}
+.ep-btn:hover,.ep-btn[aria-expanded=true]{background:var(--wine);color:var(--plaster)}
+.ep-btn svg{width:11px;height:11px;fill:currentColor}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{font-size:12.5px;border:1px solid var(--wine);border-radius:14px;padding:2px 10px}
+.projects{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.projects li{border-bottom:1px solid var(--line)}
+.projects button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;cursor:pointer}
+.projects button:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.projects .pt{font-family:var(--serif);font-size:20px}
+.projects .ps{display:block;font-size:13.5px;color:var(--chile);font-family:var(--sans)}
+.projects .tri{flex:none;width:10px;height:10px;fill:var(--red);transition:transform .2s}
+.projects button[aria-expanded=true] .tri{transform:rotate(90deg)}
+.projects .pd{padding:0 0 16px;margin:0;font-size:15.5px;max-width:34em}
+.projects .pd[hidden]{display:none}
+.talk{margin:22px 0 0}
+.talk img{display:block;width:100%;border-radius:10px;aspect-ratio:16/10;object-fit:cover}
+.talk figcaption{font-family:var(--serif);font-style:italic;font-size:15px;margin-top:8px}
+/* stamps */
+.stamps{padding:96px 0 40px}
+.stamps h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:30px}
+.stamp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.stamp{aspect-ratio:1;max-width:190px;justify-self:center;width:100%;border-radius:50%;display:grid;place-content:center;text-align:center;border:4px solid;outline:2px solid;outline-offset:-14px;transition:transform .25s}
+.stamp:hover{transform:rotate(-6deg) scale(1.04)}
+.stamp b{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.02em}
+.stamp span{font-size:14px;color:var(--wine)}
+.s1{color:var(--chile)}.s2{color:var(--teal)}.s3{color:var(--wine)}.s4{color:var(--red)}.s5{color:var(--gold)}
+/* quote + contact */
+.quote{background:var(--chile);color:var(--plaster);margin:56px calc(50% - 50vw);padding:72px max(16px,calc(50vw - 580px))}
+.quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(34px,5.4vw,64px);line-height:1.1;text-wrap:balance}
+.quote blockquote::before{content:"\201C";display:block;color:var(--gold);font-size:1.7em;line-height:.6;margin-bottom:.1em}
+.quote p{margin:18px 0 0;font-size:16px;opacity:.9}
+.contact{padding:56px 0 72px}
+.contact h2{font-size:clamp(34px,4.8vw,54px);margin-bottom:18px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px;font-size:20px}
+.mail code{font:inherit;user-select:all;overflow-wrap:anywhere}
+.foot{padding:22px 0 40px;border-top:1px solid var(--wine);font-size:13.5px;color:var(--chile);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cursor-heart{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:none;z-index:100;opacity:0;transition:opacity .2s}
+.cursor-heart.big{width:30px;height:30px}
+.cursor-heart svg{width:100%;height:100%;display:block}
+/* phone: one column, path runs down the left edge */
+@media (max-width:820px){
+  body{font-size:16px}
+  .nav nav{display:none}
+  .player{gap:10px;padding-right:10px}.bar{display:none}.pbtn.skip{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding:30px 0 52px}
+  .hero img{aspect-ratio:4/4.2}
+  .note{display:none}
+  .stop,.stop.r{grid-template-columns:48px 1fr;margin-bottom:44px}
+  .stop .card,.stop.r .card{grid-column:2;padding:20px 18px}
+  .pin,.stop.l .pin,.stop.r .pin{grid-column:1;transform:none;justify-self:start;width:38px;height:38px;margin-top:18px;font-size:15px}
+  .card h3{font-size:25px}
+  .quote{padding:56px 16px}
+}
+@media (prefers-reduced-motion:reduce){.stamp,.projects .tri{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="name" href="#top">Vanessa Armenta-Victoriano</a>
+    <nav aria-label="Sections"><a href="#walk">The walk</a><a href="#outside">Outside the office</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="player" role="region" aria-label="Career tour player">
+    <button class="play" id="play" aria-label="Play the tour" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playicon" d="M5 2.5v15l13-7.5z"/></svg></button>
+    <div class="now"><small>NOW PLAYING</small><b id="nowtitle">A walk through my career</b></div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <button class="pbtn" id="speed" type="button" aria-label="Tour speed">1×</button>
+    <a class="pbtn skip" href="#ep4" style="text-decoration:none">Skip to Ep. 4 →</a>
+  </div>
+
+  <section class="hero" id="top">
+    <figure>
+      <img src="img/horse.jpg" alt="Vanessa smiling on a cream-colored horse, with pine trees behind her" width="1100" height="1650">
+      <div class="note n1" data-drag>Podcast on, shoes on.</div>
+      <div class="note n2" data-drag>Coffee first. Then the month-end close.</div>
+    </figure>
+    <div>
+      <div class="eyebrow">Finance Specialist · ABB · Fort Smith, AR</div>
+      <h1>Careful with the numbers. <em>Warm with the people.</em></h1>
+      <p>Press play. This is how I got from city billing to building apps in Snowflake: one step, one good coffee, one podcast at a time.</p>
+      <div class="btns">
+        <a class="btn solid" href="#walk">Start the walk ↓</a>
+        <a class="btn" href="Vanessa_Armenta-Victoriano_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+      <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section id="walk" aria-labelledby="walk-h">
+    <div class="trail-head">
+      <h2 id="walk-h">The Walk</h2>
+      <p>Five stops. Tap an episode to hear the story.</p>
+    </div>
+    <div class="trail" id="trail">
+      <svg class="path" id="pathsvg" aria-hidden="true"><path class="base" id="basepath"/><path class="done" id="donepath"/></svg>
+      <div class="walker" id="walker" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0,13 C-20,-1 -15,-17 -6,-15 C-3,-14 0,-10 0,-10 C0,-10 3,-14 6,-15 C15,-17 20,-1 0,13 Z" fill="#B73A42" stroke="#EFE5D0" stroke-width="3"/></svg></div>
+
+      <article class="stop l" data-title="Ep. 1 · Office Staff" id="ep1">
+        <div class="pin" aria-hidden="true">1</div>
+        <div class="card">
+          <div class="ep">Episode 1</div><h3>Office Staff</h3>
+          <p class="q">Where accuracy became a habit.</p>
+          <p class="story" id="s1" hidden>I prepared city billing in Excel, finished the daily paperwork and data entry, and handled incoming and outgoing calls. When people's bills depend on your spreadsheet, you check twice. That habit still runs everything I build.</p>
+          <button class="ep-btn" type="button" aria-expanded="false" aria-controls="s1"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg><span>Play</span></button>
+        </div>
+      </article>
+
+      <article class="stop r" data-title="Ep. 2 · Customer Service" id="ep2">
+        <div class="pin" aria-hidden="true">2</div>
+        <div class="card">
+          <div class="ep">Episode 2</div><h3>Customer Service Representative</h3>
+          <p class="q">Where I learned to keep the record straight.</p>
+          <p class="story" id="s2" hidden>I handled customer questions and documented policy changes in a fast-paced office. Every request had to be recorded correctly and answered clearly, usually while three other people were waiting. I learned to prioritize and stay calm.</p>
+          <button class="ep-btn" type="button" aria-expanded="false" aria-controls="s2"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg><span>Play</span></button>
+        </div>
+      </article>
+
+      <article class="stop l" data-title="Ep. 3 · Finance Systems Intern" id="ep3">
+        <div class="pin" aria-hidden="true">3</div>
+        <div class="card">
+          <div class="ep">Episode 3</div><h3>Finance Systems Intern</h3>
+          <p class="q">Where numbers met systems.</p>
+          <ul class="tags"><li>IBM Planning Analytics (TM1)</li><li>Forecasting</li><li>Power BI</li></ul>
+          <p class="story" id="s3" hidden>I maintained IBM Planning Analytics (TM1) models and supported forecasting. I also learned Power BI here, checking report outputs and helping improve how Finance reporting worked. Working with other teams showed me how to turn a business process into clear requirements.</p>
+          <button class="ep-btn" type="button" aria-expanded="false" aria-controls="s3"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg><span>Play</span></button>
+        </div>
+      </article>
+
+      <article class="stop r" data-title="Ep. 4 · Finance Specialist, ABB" id="ep4">
+        <div class="pin" aria-hidden="true">4</div>
+        <div class="card">
+          <div class="ep">Episode 4 · February 2025 – now</div><h3>Finance Specialist, ABB</h3>
+          <p class="q">Where it all comes together.</p>
+          <p class="story" style="margin-bottom:0">I lead Power BI reporting, own plant cost center reconciliation, automate month-end close steps, and build Streamlit apps in Snowflake for Finance. Pick a project to hear more.</p>
+          <ul class="projects">
+            <li><button type="button" aria-expanded="false" aria-controls="p1"><span class="pt">Power BI Commission Reporting<span class="ps">Replaced an Oracle-based tool</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p1" hidden>Built and reconciled a Power BI report with Sales, Finance and DT3. It tracks sales and commission across sales offices and warehouses, including payments, adjustments, commission splits and warehouse fees.</p></li>
+            <li><button type="button" aria-expanded="false" aria-controls="p2"><span class="pt">Month-End Office Scripts<span class="ps">Automated close steps, wrote the SOPs</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p2" hidden>Created Excel Office Scripts for repetitive month-end steps, which cuts manual effort under tight deadlines and keeps the work consistent. SOPs and training cover the purpose, validations and review, so new owners can pick it up.</p></li>
+            <li><button type="button" aria-expanded="false" aria-controls="p3"><span class="pt">PPV Forecast App<span class="ps">Streamlit in Snowflake</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p3" hidden>An app that turns Excel forecast files into standardized, analysis-ready data, so purchasing price variance forecasts are easier to load, compare and maintain across periods.</p></li>
+            <li><button type="button" aria-expanded="false" aria-controls="p4"><span class="pt">Plant Cost Center Modernization<span class="ps">Rebuilt as a Streamlit app</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p4" hidden>Recreated a validated Power BI process as a Streamlit app in Snowflake, keeping conversion cost, labor-per-earned-hour, plant comparisons, filters and reconciliation logic intact.</p></li>
+            <li><button type="button" aria-expanded="false" aria-controls="p5"><span class="pt">Material Cost Estimate<span class="ps">Power BI checked against SAP</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p5" hidden>Power BI reporting with Finance that compares current and frozen material costs using Snowflake and SAP costing data, so users can investigate cost changes and validate against SAP.</p></li>
+            <li><button type="button" aria-expanded="false" aria-controls="p6"><span class="pt">PDF-to-Excel Audit Tool<span class="ps">Python replaces manual data entry</span></span><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg></button><p class="pd" id="p6" hidden>A Python tool that pulls contracted-worker information out of Finance PDF records into structured Excel files. It replaced manual audit data collection and helps the plant watch contractor activity and costs.</p></li>
+          </ul>
+          <figure class="talk"><img src="img/talk.jpg" alt="Vanessa presenting at a podium in front of a slide titled Key Takeaways" loading="lazy"><figcaption>Presenting the Python tools at ABB.</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stop l next" data-title="Next stop · M.S. Business Analytics" id="ep5">
+        <div class="pin" aria-hidden="true">★</div>
+        <div class="card">
+          <div class="ep">Next stop</div><h3>M.S. in Business Analytics</h3>
+          <p class="meta">University of Arkansas, Fayetteville · expected May 2027</p>
+          <p class="q">More data, same walk.</p>
+          <p style="margin:0;max-width:34em">B.B.A. in Investments and Corporate Finance from the University of Arkansas, Fort Smith. Always looking for the next role where finance and automation meet.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stamps" id="outside" aria-labelledby="out-h">
+    <h2 id="out-h">Stamps from outside the office</h2>
+    <div class="stamp-row">
+      <div class="stamp s1"><b>COFFEE</b><span>always</span></div>
+      <div class="stamp s2"><b>WALKS</b><span>with a podcast</span></div>
+      <div class="stamp s3"><b>WINE</b><span>tastings</span></div>
+      <div class="stamp s4"><b>HORSES</b><span>trail rides</span></div>
+      <div class="stamp s5"><b>FOOD</b><span>new spots</span></div>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="What coworkers say">
+    <blockquote>I take feedback well.</blockquote>
+    <p>A note I hear from coworkers.</p>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-h">
+    <h2 id="c-h">Let's grab a coffee.</h2>
+    <div class="mail"><code id="email">vanessavictoriano1@gmail.com</code><button class="btn" id="copy" type="button">Copy</button></div>
+    <div class="btns">
+      <a class="btn solid" href="https://www.linkedin.com/in/vanessa-a-38b713210" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Vanessa_Armenta-Victoriano_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/Vane-do" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="links.html">Link page</a>
+    </div>
+  </section>
+  <footer class="foot"><span>© 2026 Vanessa Armenta-Victoriano</span><span>Built with AI tools, directed by me.</span></footer>
+</div>
+<div class="cursor-heart" id="heart" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0,13 C-20,-1 -15,-17 -6,-15 C-3,-14 0,-10 0,-10 C0,-10 3,-14 6,-15 C15,-17 20,-1 0,13 Z" fill="#B73A42" stroke="#EFE5D0" stroke-width="2"/></svg></div>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var trail=$('#trail'),base=$('#basepath'),done=$('#donepath'),walker=$('#walker'),stops=$$('.stop');
+  var total=0;
+  function draw(){
+    var tr=trail.getBoundingClientRect();
+    var mobile=window.innerWidth<=820;
+    var pts=stops.map(function(s){var p=$('.pin',s).getBoundingClientRect();return {x:p.left+p.width/2-tr.left,y:p.top+p.height/2-tr.top}});
+    if(pts.length<2)return;
+    var d='M'+pts[0].x+' '+(pts[0].y-30);
+    d+=' L'+pts[0].x+' '+pts[0].y;
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1],b=pts[i],h=(b.y-a.y),sw=mobile?(i%2?18:-18):(b.x>a.x?-90:90);
+      d+=' C'+(a.x-sw)+' '+(a.y+h*.35)+', '+(b.x+sw)+' '+(b.y-h*.35)+', '+b.x+' '+b.y;
+    }
+    base.setAttribute('d',d);done.setAttribute('d',d);
+    total=done.getTotalLength();
+    done.style.strokeDasharray=total+' '+total;
+    update();
+  }
+  function frac(){
+    var r=trail.getBoundingClientRect(),vh=window.innerHeight;
+    var f=(vh*.55-r.top)/(r.height);
+    return Math.max(0,Math.min(1,f));
+  }
+  var prog=$('#prog'),now=$('#nowtitle');
+  function update(){
+    var f=RM?1:frac();
+    done.style.strokeDashoffset=total*(1-f);
+    var p=done.getPointAtLength(total*f);
+    walker.style.transform='translate('+p.x+'px,'+p.y+'px)';
+    prog.style.width=(frac()*100)+'%';
+    // which episode is current
+    var cur=null,mid=window.innerHeight*.5;
+    stops.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<mid)cur=s});
+    var t=cur?cur.getAttribute('data-title'):'A walk through my career';
+    if(now.textContent!==t)now.textContent=t;
+  }
+  var tick=false;
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}},{passive:true});
+  addEventListener('resize',draw);
+  addEventListener('load',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+  // episode story toggles
+  $$('.ep-btn').forEach(function(b){b.addEventListener('click',function(){
+    var s=document.getElementById(b.getAttribute('aria-controls')),open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));s.hidden=open;$('span',b).textContent=open?'Play':'Pause';
+    setTimeout(draw,30);
+  })});
+  $$('.projects button').forEach(function(b){b.addEventListener('click',function(){
+    var s=document.getElementById(b.getAttribute('aria-controls')),open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));s.hidden=open;setTimeout(draw,30);
+  })});
+  // tour: auto-scroll from stop to stop
+  var playBtn=$('#play'),icon=$('#playicon'),speedBtn=$('#speed'),speeds=[1,1.5,2],si=0,idx=-1,timer=null,playing=false;
+  var PLAY='M5 2.5v15l13-7.5z',PAUSE='M4 2h4v16H4zM12 2h4v16h-4z';
+  function go(i){var el=stops[i].querySelector('.card');el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  function step(){idx++;if(idx>=stops.length){stop();idx=-1;return}go(idx);timer=setTimeout(step,4500/speeds[si])}
+  function stop(){playing=false;clearTimeout(timer);icon.setAttribute('d',PLAY);playBtn.setAttribute('aria-label','Play the tour')}
+  playBtn.addEventListener('click',function(){
+    if(playing){stop();return}
+    playing=true;icon.setAttribute('d',PAUSE);playBtn.setAttribute('aria-label','Pause the tour');
+    if(idx<0||idx>=stops.length-1)idx=-1;step();
+  });
+  speedBtn.addEventListener('click',function(){si=(si+1)%speeds.length;speedBtn.textContent=speeds[si]+'×'});
+  addEventListener('wheel',function(){if(playing)stop()},{passive:true});
+  addEventListener('touchmove',function(){if(playing)stop()},{passive:true});
+  // copy email
+  $('#copy').addEventListener('click',function(){
+    var t=$('#email').textContent,b=this;
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+    try{navigator.clipboard.writeText(t).then(ok,function(){sel()})}catch(e){sel()}
+    function sel(){var r=document.createRange();r.selectNodeContents($('#email'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  });
+  // draggable sticky notes
+  $$('[data-drag]').forEach(function(n){
+    var sx,sy,ox,oy,on=false;
+    n.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY;ox=n.offsetLeft;oy=n.offsetTop;n.setPointerCapture(e.pointerId);n.style.bottom='auto';n.style.right='auto';n.style.left=ox+'px';n.style.top=oy+'px'});
+    n.addEventListener('pointermove',function(e){if(!on)return;n.style.left=(ox+e.clientX-sx)+'px';n.style.top=(oy+e.clientY-sy)+'px'});
+    n.addEventListener('pointerup',function(){on=false});
+  });
+  // heart cursor (mouse only)
+  if(matchMedia('(pointer:fine)').matches&&!RM){
+    var h=$('#heart'),x=0,y=0,tx=0,ty=0,go2=false;
+    document.addEventListener('mousemove',function(e){tx=e.clientX+14;ty=e.clientY+14;if(!go2){x=tx;y=ty;go2=true;h.style.opacity='1'}});
+    document.addEventListener('mouseleave',function(){h.style.opacity='0';go2=false});
+    document.addEventListener('mouseover',function(e){h.classList.toggle('big',!!e.target.closest('a,button'))});
+    (function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;h.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(loop)})();
+  }
+})();
+</script>
+
+</body>
+</html>
